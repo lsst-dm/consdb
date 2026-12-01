@@ -334,7 +334,7 @@ def validate_columns(
 
     # JSON objects and arrays are only meaningful for JSON/JSONB columns.
     # Request validation accepts them for any column because it has no view of
-    # the schema, so reject the mismatched ones here; otherwise psycopg2 fails
+    # the schema, so reject the mismatched ones here; otherwise psycopg fails
     # to adapt the value and the driver error surfaces as a 500.
     non_json_columns = [
         name
@@ -807,8 +807,8 @@ def query(
             connection = db.connection()
             statement_timeout_ms = config.statement_timeout_seconds * 1000
             connection.exec_driver_sql(
-                "SET LOCAL statement_timeout = %s",
-                (statement_timeout_ms,),
+                "SELECT set_config('statement_timeout', %s, true)",
+                (str(statement_timeout_ms),),
             )
             result = connection.exec_driver_sql(
                 data.query,

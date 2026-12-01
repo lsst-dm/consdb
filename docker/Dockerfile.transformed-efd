@@ -12,8 +12,8 @@ RUN source loadLSST.bash \
     && mamba install --yes aiokafka httpx \
     && mamba clean --all --yes \
     && pip install \
-    kafkit==0.2.1 \
-    lsst_efd_client==0.12.0
+    "kafkit==0.2.*" \
+    "lsst_efd_client==0.12.*"
 
 # Copy the Python module
 COPY --chown=lsst:lsst python /opt/lsst/software/stack/python

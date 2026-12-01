@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "consdb"
 description = "consdb provides support for the Consolidated Database for the `Vera C. Rubin Observatory <https://lsst.org>`_."
 license = { text = "GPL" }
-dependencies = ["fastapi", "requests", "sqlalchemy", "astropy"]
+dependencies = ["fastapi", "requests", "sqlalchemy>=2.1", "psycopg", "astropy"]
 readme = "README.rst"
 dynamic = ["version"]
 

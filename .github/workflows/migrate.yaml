@@ -31,7 +31,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip uv
-          uv pip install --system lsst-felis testing.postgresql alembic sqlalchemy pyyaml black psycopg2-binary
+          uv pip install --system lsst-felis testing.postgresql alembic "sqlalchemy>=2.1" pyyaml black "psycopg[binary]"
 
       - name: Determine branch name and commit SHA
         run: |

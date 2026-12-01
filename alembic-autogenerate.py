@@ -3,8 +3,8 @@
 #
 # How to use this script:
 # 1. Install required packages and sdm_schemas, set environment variables:
-#        pip install lsst-felis testing.postgresql alembic sqlalchemy pyyaml \
-#           black psycopg2-binary
+#        pip install lsst-felis testing.postgresql alembic \
+#           "sqlalchemy>=2.1" pyyaml black "psycopg[binary]"
 #        git clone https://github.com/lsst/sdm_schemas
 #        cd sdm_schemas
 #        export SDM_SCHEMAS_DIR=`pwd```

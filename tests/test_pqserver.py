@@ -147,7 +147,7 @@ def lsstcomcamsim(request, astropy_tables, scope="module"):
                         )
                         for row in rows:
                             stmt = sa.select(*[ref_table.c[col] for col in fill_cols]).where(
-                                ref_table.c[ref_key] == row[child_key]
+                                ref_table.c[ref_key] == sa.cast(row[child_key], ref_table.c[ref_key].type)
                             )
                             query_result = connection.execute(stmt).first()
                             if query_result is None:
