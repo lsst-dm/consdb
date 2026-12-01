@@ -18,10 +18,10 @@ WORKDIR /app
 RUN pip install \
     lsst-felis \
     testing.postgresql \
-    alembic "sqlalchemy<2.1" \
+    alembic "sqlalchemy>=2.1,<2.2" \
     pyyaml \
     black \
-    psycopg2-binary
+    "psycopg[binary]"
 
 COPY . /app/
 # Pulled in separately because .dockerignore excludes docker/ from COPY above.

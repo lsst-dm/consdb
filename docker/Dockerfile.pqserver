@@ -1,9 +1,19 @@
-FROM python:3.11
+FROM python:3.12
 
 ARG GITHUB_TAG
 ENV VERSION=${GITHUB_TAG}
 
-RUN pip install fastapi safir pydantic-settings astropy uvicorn gunicorn "sqlalchemy<2.1" psycopg2
+RUN pip install --no-cache-dir \
+    "fastapi==0.165.*" \
+    "starlette==1.10.*" \
+    "pydantic==2.14.*" \
+    "pydantic-settings==2.16.*" \
+    "safir==15.2.*" \
+    "astropy==8.0.*" \
+    "uvicorn==0.54.*" \
+    "gunicorn==27.0.*" \
+    "sqlalchemy==2.1.*" \
+    "psycopg[binary]==3.3.*"
 WORKDIR /
 COPY \
     python/lsst/consdb/__init__.py \
